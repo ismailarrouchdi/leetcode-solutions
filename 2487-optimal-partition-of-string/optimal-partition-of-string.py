@@ -4,9 +4,7 @@ class Solution(object):
         L = []
         for letter in s:
             if letter in L:
-                print("+1")
-                L = []
-                L.append(letter)
+                L = [letter]
                 count += 1
             else:
                 L.append(letter)
