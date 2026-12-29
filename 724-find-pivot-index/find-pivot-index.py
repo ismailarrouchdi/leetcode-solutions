@@ -1,7 +1,11 @@
 class Solution(object):
     def pivotIndex(self, nums):
+        total = sum(nums)
+        left = 0
         for i in range(len(nums)):
-            if sum(nums[:i]) == sum(nums[i+1:]):
+            right = total - left - nums[i]
+            if left == right:
                 return i
+            else:
+                left += nums[i]
         return -1
-            
