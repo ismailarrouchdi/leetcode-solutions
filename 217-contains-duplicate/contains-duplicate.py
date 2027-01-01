@@ -1,11 +1,10 @@
 from collections import Counter
 class Solution(object):
     def containsDuplicate(self, nums):
-        D = {}
-        sorted_nums = sorted(nums)
-        for num in sorted_nums:
-            if num in D:
+        seen = set()
+        for num in nums:
+            if num in seen:
                 return True
             else:
-                D[num]=1
+                seen.add(num)
         return False
